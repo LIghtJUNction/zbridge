@@ -2,11 +2,8 @@ use crate::*;
 use serde_json::{json, Value};
 use std::{
     future::Future,
-    sync::{
-        atomic::{AtomicBool, AtomicU64, Ordering},
-        Arc,
-    },
-    task::{Context, Poll, Wake, Waker},
+    sync::atomic::{AtomicBool, AtomicU64, Ordering},
+    task::{Context, Poll, Waker},
 };
 
 fn id(text: &str) -> Id {
@@ -14,12 +11,8 @@ fn id(text: &str) -> Id {
 }
 
 fn ready<T>(future: impl Future<Output = T>) -> T {
-    struct Noop;
-    impl Wake for Noop {
-        fn wake(self: Arc<Self>) {}
-    }
-    let waker = Waker::from(Arc::new(Noop));
-    let mut context = Context::from_waker(&waker);
+    let waker = Waker::noop();
+    let mut context = Context::from_waker(waker);
     let mut future = std::pin::pin!(future);
     match future.as_mut().poll(&mut context) {
         Poll::Ready(value) => value,
