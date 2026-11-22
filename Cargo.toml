@@ -1,0 +1,14 @@
+[package]
+name = "zbridge"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Bounded, versioned CLI frontend protocol for Project Z"
+license = "MIT"
+authors = ["LIghtJUNction"]
+repository = "https://github.com/LIghtJUNction/zbridge"
+readme = "README.md"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
