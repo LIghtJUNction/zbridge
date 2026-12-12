@@ -1,5 +1,9 @@
 # zbridge
 
+<!-- readmeter:views -->
+![README](https://github.com/LIghtJUNction/gh-readmeter/releases/download/portfolio-readmeters/repo-1467686758.gif)![README views (estimated)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FLIghtJUNction%2Fgh-readmeter%2Freleases%2Fassets%2F872088103&query=%24.download_count&label=README%20%E6%9F%A5%E7%9C%8B%E6%AC%A1%E6%95%B0%EF%BC%88%E4%BC%B0%E7%AE%97%EF%BC%89&style=flat-square&labelColor=24292f&color=087f70)
+<!-- /readmeter:views -->
+
 zbridge 为 Project Z 提供 CLI 与图形界面之间的 Rust 协议层。应用通过同一组能力、状态、事件和明确命令接口连接不同前端，让桌面窗口与后续移动界面复用应用逻辑。
 
 核心依赖 `std`、`serde` 和 `serde_json`。身份认证、实际命令执行、网络传输和界面绘制由宿主负责；宿主把已经授权的连接绑定到 `Host`，再交给 `dispatch` 处理请求。[核心入口](src/lib.rs) · [宿主接口](src/host.rs)
